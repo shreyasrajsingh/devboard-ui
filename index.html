@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>DevBoard — Sprint &amp; Focus Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>DevBoard</h1>
+      <span class="subtitle">Offline-first sprint &amp; focus workspace</span>
+    </div>
+
+    <div class="timer-widget" aria-label="Focus timer">
+      <button type="button" id="timerMode" class="btn-secondary">Focus (25m)</button>
+      <output id="timerDisplay" class="timer-display">25:00</output>
+      <button type="button" id="timerStart" class="btn-primary">Start</button>
+      <button type="button" id="timerReset" class="btn-secondary">Reset</button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" id="themeToggle" class="btn-secondary theme-toggle" aria-label="Toggle color theme">
+        <span class="theme-option-dark">Dark Mode</span>
+        <span class="theme-option-light">Light Mode</span>
+      </button>
+      <button type="button" id="newTaskBtn" class="btn-primary">+ New Task <kbd>n</kbd></button>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Filter and data tools">
+    <label class="search-wrap">
+      <span class="sr-only">Filter tasks</span>
+      <input type="search" id="searchInput" placeholder="Search tasks or #tags... (press /)" autocomplete="off">
+    </label>
+
+    <label class="select-wrap">
+      <span class="sr-only">Filter by priority</span>
+      <select id="priorityFilter">
+        <option value="all">All priorities</option>
+        <option value="high">High priority</option>
+        <option value="medium">Medium priority</option>
+        <option value="low">Low priority</option>
+      </select>
+    </label>
+
+    <div class="io-actions">
+      <button type="button" id="exportBtn" class="btn-secondary">Export JSON</button>
+      <label class="btn-secondary file-label">
+        Import JSON
+        <input type="file" id="importInput" accept="application/json" hidden>
+      </label>
+    </div>
+  </section>
+
+  <main id="board" class="board" aria-label="Sprint columns"></main>
+
+  <dialog id="taskDialog" closedby="any" aria-labelledby="taskDialogTitle">
+    <form id="taskForm" method="dialog" class="dialog-form">
+      <div class="dialog-header">
+        <h1 id="taskDialogTitle">Create Sprint Task</h1>
+        <button type="submit" value="cancel" formnovalidate class="btn-ghost" aria-label="Close dialog">×</button>
+      </div>
+
+      <label>
+        <span>Title</span>
+        <input type="text" name="title" required maxlength="120" placeholder="e.g. Implement WAL snapshot compaction" autofocus>
+      </label>
+
+      <div class="form-row">
+        <label>
+          <span>Tag</span>
+          <input type="text" name="tag" value="backend" maxlength="24">
+        </label>
+
+        <label>
+          <span>Priority</span>
+          <select name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Column</span>
+          <select name="column">
+            <option value="backlog" selected>Backlog</option>
+            <option value="in_progress">In Progress</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="submit" value="cancel" formnovalidate class="btn-secondary">Cancel</button>
+        <button type="submit" value="create" class="btn-primary">Add Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
